@@ -30,13 +30,23 @@ The specs are plain Markdown, committed in `.kiro/specs/`, and they are the reas
 
 A root `AGENTS.md` mirrors the same rules for any agent tool that opens the repo (Kiro reads it as an always-included steering file).
 
-## Kiro IDE / CLI on the founder's laptop
+## Kiro IDE on the founder's laptop — what actually happened
 
-The 4,000 free Kiroween credits were redeemed on the founder's Kiro account (Free plan, GitHub sign-in) and are used in **Kiro IDE on the founder's laptop** for spec-driven iteration — opening this repo in Kiro, running the specs, and letting Kiro implement/refine tasks from `tasks.md`. That step happens on the laptop because this build ran on a VM without a Kiro IDE install; the repo is structured so the Kiro pass is a normal continuation of the same spec workflow, not a separate process.
+The 4,000 free Kiroween credits were redeemed on the founder's Kiro account (Free plan, GitHub sign-in). On 1 December 2026, Kiro IDE was installed on the founder's laptop, signed in via GitHub (@ashidasaito), and the repo was cloned fresh. Kiro then ran the specs against the production build:
+
+- Demo tour end to end (demo-mode task 8). Production build in headless Chrome at 1280x720 with fresh localStorage: all 6 tour steps switched to the right view and highlighted the matching target; step 3 forged Bolt, step 4 created and assigned "Ship the demo feature", step 5 saved 4x speed, step 6 moved a task from Doing to Done; 0 page errors, 0 console errors.
+
+- Export, import, reset (demo-mode tasks 5 to 7). Export exact; import of an exported file restores exactly (14 agents, 16 tasks); an edited export works (13 agents). Seven invalid files were refused with "That file is not a valid CrewForge export." and the state was unchanged. Reset and empty state work.
+
+- Two real bugs found and fixed. Import accepted malformed agent and task elements and crashed the app to a blank page; fixed by validating the full state shape in src/store.ts (import and loadState), with a seed fallback for bad localStorage data. Moving a task back to To Do kept a stale assignee; fixed in src/sim.ts by clearing the assignee. A minor finding: the effort field showed the browser's native validation bubble; fixed with inline validation in src/components/TaskForm.tsx. All three fixes were re-verified (build passes with zero errors; 17 additional malformed files refused; empty-state "Load the demo crew" now loads the seed directly with a toast).
+
+- All 24 spec tasks ticked. demo-mode, crew-forge, and office-dashboard are each 8/8 complete. Commit 9432eeb ("Mark all spec tasks complete; fix Import validation, board move to To Do, and effort validation (Kiro IDE verified)") was pushed to main the same evening via Git Credential Manager browser sign-in.
+
+The Kiro web agent was also tried the same day and could not run anything: its sandbox blocks the npm registry and the live site (0.88 credits used, no files changed). The IDE pass above is the real Kiro-driven verification.
 
 ## Agent hooks
 
-One hook is committed in `.kiro/hooks/build-on-source-edit.json` (schema v1, per the official Kiro Hooks documentation at https://kiro.dev/docs/hooks/): after the agent saves or edits a source file under `src/`, Kiro runs `npm run build` in the project root, so TypeScript errors surface immediately instead of at demo time. The file is valid JSON matching the documented schema (`version: "v1"`, `PostFileSave` trigger, a path-regex matcher for `src/` TypeScript/CSS files, a `command` action), and the command it invokes passes in this repo. The hook itself runs inside Kiro IDE/CLI on the founder's laptop — it was not executed on the build VM, which has no Kiro install.
+One hook is committed in `.kiro/hooks/build-on-source-edit.json` (schema v1, per the official Kiro Hooks documentation at https://kiro.dev/docs/hooks/): after the agent saves or edits a source file under `src/`, Kiro runs `npm run build` in the project root, so TypeScript errors surface immediately instead of at demo time. The file is valid JSON matching the documented schema (`version: "v1"`, `PostFileSave` trigger, a path-regex matcher for `src/` TypeScript/CSS files, a `command` action), and the command it invokes passes in this repo. The hook itself runs inside Kiro IDE/CLI on the founder's laptop — it was not executed on the build VM, which has no Kiro install. Whether a hook-triggered build has fired inside a Kiro session is not confirmed; during the IDE pass the build was run explicitly and passes.
 
 ## What Kiro did NOT do
 
