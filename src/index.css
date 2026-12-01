@@ -1,29 +1,112 @@
-/* CrewForge — dark "office at night" theme.
+/* CrewForge — Archiel design language (light theme).
  * Builders: reuse these classes. Do not invent a second design system.
- * Accent: purple/magenta. Stitch green is the Frankenstein nod.
+ * Design tokens follow Archiel Finance: pine green primary (#0b7a5c),
+ * deep pine (#0c3527), soft sage page background, white surfaces,
+ * Sora for headings and brand, Public Sans for body, IBM Plex Mono
+ * for numbers and code. Fonts are self-hosted in src/assets/fonts
+ * (Sora, Public Sans, IBM Plex Mono — all SIL OFL) so the app works
+ * offline and on GitHub Pages with no CDN.
+ * Accent is pine green only. No purple anywhere in this theme.
+ * Stitch green is the Frankenstein nod (progress bars, tour highlight).
  */
 
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/Sora-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/Sora-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./assets/fonts/Sora-800.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/PublicSans-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/PublicSans-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/PublicSans-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/PublicSans-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/IBMPlexMono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/IBMPlexMono-500.woff2') format('woff2');
+}
+
 :root {
-  --bg: #0f1115;
-  --bg-soft: #14171e;
-  --panel: #171a21;
-  --panel-2: #1d212b;
-  --border: #262b36;
-  --border-strong: #343b4a;
-  --text: #e8eaf0;
-  --muted: #9aa3b2;
-  --faint: #6b7484;
-  --accent: #c084fc;
-  --accent-strong: #a855f7;
-  --accent-bg: rgba(168, 85, 247, 0.14);
-  --magenta: #d946ef;
-  --stitch: #4ade80;
-  --amber: #fbbf24;
-  --red: #fb7185;
-  --sky: #38bdf8;
-  --radius: 12px;
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, 'SF Mono', Consolas, monospace;
+  --bg: #edf1ee;
+  --bg-soft: #f4f7f5;
+  --panel: #ffffff;
+  --panel-2: #f1f5f2;
+  --border: #d9e2dc;
+  --border-strong: #b9c8bf;
+  --text: #10201a;
+  --muted: #43564d;
+  --faint: #7c8d84;
+  --accent: #0b7a5c;
+  --accent-strong: #0a5c46;
+  --accent-bg: #dff2ea;
+  --pine: #0c3527;
+  --pine-2: #114433;
+  --pine-ink: #eaf6f0;
+  --pine-sub: #9fc4b2;
+  --gold: #c9a24a;
+  --stitch: #16a34a;
+  --stitch-bg: rgba(22, 163, 74, 0.12);
+  --amber: #a35b07;
+  --amber-bg: #fdf0dc;
+  --red: #b3261e;
+  --red-bg: #fbe9e7;
+  --blue: #1d5fae;
+  --blue-bg: #e5eefb;
+  --radius: 16px;
+  --radius-s: 12px;
+  --shadow: 0 1px 2px rgba(16, 32, 26, 0.06), 0 8px 24px rgba(10, 46, 33, 0.06);
+  --shadow-lg: 0 14px 34px rgba(10, 46, 33, 0.14);
+  --sans: 'Public Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Sora', 'Public Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
 }
 
 * {
@@ -43,8 +126,10 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 650;
+  font-family: var(--display);
+  font-weight: 700;
   line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -61,9 +146,9 @@ select,
 textarea {
   font: inherit;
   color: var(--text);
-  background: var(--bg-soft);
+  background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   padding: 8px 10px;
   width: 100%;
 }
@@ -71,8 +156,14 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  outline: 2px solid var(--accent-strong);
-  outline-offset: 1px;
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 label {
@@ -109,17 +200,20 @@ label {
 }
 
 .brand-mark {
-  font-size: 34px;
+  font-size: 30px;
   line-height: 1;
-  background: var(--accent-bg);
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  padding: 8px;
+  background: var(--pine);
+  border: 1px solid var(--pine);
+  border-radius: 14px;
+  padding: 9px 10px;
+  box-shadow: var(--shadow);
 }
 
 .brand-name {
+  font-family: var(--display);
   font-size: 28px;
-  letter-spacing: -0.5px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .brand-tag {
@@ -135,10 +229,12 @@ label {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 6px 14px 6px 8px;
+  box-shadow: var(--shadow);
 }
 
 .founder-chip strong {
   display: block;
+  font-family: var(--display);
   font-size: 14px;
 }
 
@@ -149,7 +245,7 @@ label {
 
 .founder-avatar {
   font-size: 22px;
-  background: var(--panel-2);
+  background: var(--accent-bg);
   border-radius: 50%;
   width: 36px;
   height: 36px;
@@ -172,6 +268,7 @@ label {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 4px;
+  box-shadow: var(--shadow);
 }
 
 .nav-tab {
@@ -184,8 +281,8 @@ label {
 }
 
 .nav-tab.active {
-  background: var(--accent-bg);
-  color: var(--text);
+  background: var(--accent);
+  color: #fff;
 }
 
 .nav-actions {
@@ -195,26 +292,27 @@ label {
 }
 
 .btn {
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text);
-  border-radius: 8px;
-  padding: 8px 14px;
+  border-radius: 999px;
+  padding: 8px 16px;
   font-weight: 600;
 }
 
 .btn:hover {
-  border-color: var(--accent-strong);
+  border-color: var(--faint);
 }
 
 .btn-primary {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 
 .btn-primary:hover {
-  filter: brightness(1.1);
+  border-color: var(--accent);
+  filter: brightness(1.07);
 }
 
 .btn-ghost {
@@ -228,7 +326,7 @@ label {
 }
 
 .btn-sm {
-  padding: 4px 10px;
+  padding: 4px 12px;
   font-size: 13px;
 }
 
@@ -238,11 +336,13 @@ label {
 }
 
 .toast {
-  background: var(--panel-2);
-  border: 1px solid var(--accent-strong);
-  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-s);
   padding: 10px 14px;
   font-size: 14px;
+  box-shadow: var(--shadow);
 }
 
 .app-footer {
@@ -260,6 +360,7 @@ label {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px;
+  box-shadow: var(--shadow);
 }
 
 .panel h2 {
@@ -274,6 +375,7 @@ label {
 }
 
 .section-title {
+  font-family: var(--display);
   font-size: 20px;
   margin-bottom: 4px;
 }
@@ -308,12 +410,15 @@ label {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 12px 14px;
+  box-shadow: var(--shadow);
 }
 
 .stat-num {
+  font-family: var(--display);
   font-size: 26px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .stat-label {
@@ -338,8 +443,9 @@ label {
 }
 
 .speed-btn.active {
-  background: var(--accent-bg);
-  border-color: var(--accent-strong);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 /* --------------------------- agent cards ------------------------------ */
@@ -384,11 +490,12 @@ label {
   background: var(--panel);
   border: 1px solid var(--border);
   border-left: 4px solid var(--div-color, var(--accent-strong));
-  border-radius: var(--radius);
+  border-radius: var(--radius-s);
   padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  box-shadow: var(--shadow);
 }
 
 .agent-card.blocked {
@@ -414,6 +521,7 @@ label {
 }
 
 .agent-name {
+  font-family: var(--display);
   font-weight: 700;
   font-size: 15px;
 }
@@ -460,16 +568,16 @@ label {
 
 .badge.working {
   background: var(--accent-bg);
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .badge.blocked {
-  background: rgba(251, 191, 36, 0.15);
+  background: var(--amber-bg);
   color: var(--amber);
 }
 
 .badge.done {
-  background: rgba(74, 222, 128, 0.15);
+  background: var(--stitch-bg);
   color: var(--stitch);
 }
 
@@ -497,9 +605,9 @@ label {
 }
 
 .board-col {
-  background: var(--bg-soft);
+  background: var(--panel-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-s);
   padding: 12px;
   min-height: 220px;
   display: flex;
@@ -517,7 +625,8 @@ label {
 }
 
 .board-col h3 .count {
-  background: var(--panel-2);
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0 8px;
 }
@@ -531,6 +640,7 @@ label {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  box-shadow: var(--shadow);
 }
 
 .task-card.done {
@@ -538,7 +648,8 @@ label {
 }
 
 .task-title {
-  font-weight: 650;
+  font-family: var(--display);
+  font-weight: 700;
   font-size: 14px;
 }
 
@@ -564,10 +675,12 @@ label {
 
 .priority-high {
   color: var(--red);
+  font-weight: 600;
 }
 
 .priority-medium {
   color: var(--amber);
+  font-weight: 600;
 }
 
 .priority-low {
@@ -612,21 +725,27 @@ label {
 }
 
 .room {
-  background: var(--bg-soft);
+  background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-s);
   padding: 12px;
   cursor: pointer;
   text-align: left;
   color: var(--text);
+  box-shadow: var(--shadow);
 }
 
-.room:hover,
-.room.selected {
+.room:hover {
   border-color: var(--div-color, var(--accent-strong));
 }
 
+.room.selected {
+  border-color: var(--div-color, var(--accent-strong));
+  box-shadow: 0 0 0 1px var(--div-color, var(--accent-strong)), var(--shadow);
+}
+
 .room-name {
+  font-family: var(--display);
   font-weight: 700;
   font-size: 14px;
 }
@@ -670,6 +789,7 @@ label {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  box-shadow: var(--shadow);
 }
 
 .form-row {
@@ -710,6 +830,7 @@ label {
   padding: 32px 16px;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
+  background: var(--panel);
 }
 
 .field-error {
@@ -745,19 +866,19 @@ label {
 .tour-dim {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(9, 32, 23, 0.6);
   pointer-events: auto;
 }
 
 .tour-card {
   position: fixed;
   background: var(--panel);
-  border: 1px solid var(--accent-strong);
-  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
   width: min(560px, calc(100vw - 32px));
   max-width: 560px;
   padding: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-lg);
   pointer-events: auto;
   overflow-y: auto;
 }
@@ -794,7 +915,7 @@ label {
 }
 
 .tour-step-dot.active {
-  background: var(--accent-strong);
+  background: var(--accent);
 }
 
 .tour-actions {
@@ -810,8 +931,8 @@ label {
   outline-offset: 3px;
   border-radius: 8px;
   box-shadow:
-    0 0 0 6px rgba(74, 222, 128, 0.18),
-    0 0 24px rgba(74, 222, 128, 0.35);
+    0 0 0 6px rgba(22, 163, 74, 0.18),
+    0 0 24px rgba(22, 163, 74, 0.35);
 }
 
 /* ----------------------------- responsive ------------------------------ */

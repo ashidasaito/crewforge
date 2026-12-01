@@ -169,7 +169,7 @@ export default function App() {
           name: 'Bolt',
           role: 'Demo Agent',
           division: 'product',
-          color: '#fb7185',
+          color: '#15803d',
           emoji: '⚡',
           skills: ['demo', 'fast-learner'],
         });
