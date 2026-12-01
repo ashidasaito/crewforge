@@ -24,12 +24,12 @@ export interface Division {
 }
 
 export const DIVISIONS: Division[] = [
-  { id: 'research', name: 'Research & Security', room: 'Room 01', color: '#38bdf8', blurb: 'Hunt bounties, watch whales, scan the meme radar.' },
-  { id: 'content', name: 'Content & Video', room: 'Room 02', color: '#f472b6', blurb: 'Clips, posts, and the MINA channel.' },
-  { id: 'freelance', name: 'Freelance & Bounty', room: 'Room 03', color: '#fbbf24', blurb: 'Gigs, bounties, and deadlines.' },
-  { id: 'admin', name: 'Admin & Money', room: 'Room 04', color: '#34d399', blurb: 'Ledger, savings, and keeping the office honest.' },
-  { id: 'learning', name: 'Learning & Presentation', room: 'Room 05', color: '#a78bfa', blurb: 'Study material, quizzes, and the big presentation.' },
-  { id: 'product', name: 'Product Development', room: 'Room 06', color: '#fb7185', blurb: 'The things we build and ship.' },
+  { id: 'research', name: 'Research & Security', room: 'Room 01', color: '#1d5fae', blurb: 'Hunt bounties, watch whales, scan the meme radar.' },
+  { id: 'content', name: 'Content & Video', room: 'Room 02', color: '#be185d', blurb: 'Clips, posts, and the MINA channel.' },
+  { id: 'freelance', name: 'Freelance & Bounty', room: 'Room 03', color: '#a35b07', blurb: 'Gigs, bounties, and deadlines.' },
+  { id: 'admin', name: 'Admin & Money', room: 'Room 04', color: '#0b7a5c', blurb: 'Ledger, savings, and keeping the office honest.' },
+  { id: 'learning', name: 'Learning & Presentation', room: 'Room 05', color: '#0e7490', blurb: 'Study material, quizzes, and the big presentation.' },
+  { id: 'product', name: 'Product Development', room: 'Room 06', color: '#15803d', blurb: 'The things we build and ship.' },
 ];
 
 export function divisionById(id: DivisionId): Division {

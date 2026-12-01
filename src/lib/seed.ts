@@ -72,25 +72,25 @@ function task(
 export function buildSeedState(): AppState {
   const agents: Agent[] = [
     // Research & Security
-    agent('Kira', 'Project Hunter', 'research', '#38bdf8', '🔍', ['bounty-hunting', 'hackathons', 'airdrops']),
-    agent('Yuki', 'Bug Hunter', 'research', '#38bdf8', '🐛', ['security-audit', 'xe-network', 'triage']),
-    agent('Sora', 'Whale Watcher', 'research', '#38bdf8', '🐋', ['on-chain', 'wallets', 'memecoins']),
-    agent('Yui', 'Meme Radar', 'research', '#38bdf8', '📡', ['rugcheck', 'solana', 'trend-scan']),
+    agent('Kira', 'Project Hunter', 'research', '#1d5fae', '🔍', ['bounty-hunting', 'hackathons', 'airdrops']),
+    agent('Yuki', 'Bug Hunter', 'research', '#1d5fae', '🐛', ['security-audit', 'xe-network', 'triage']),
+    agent('Sora', 'Whale Watcher', 'research', '#1d5fae', '🐋', ['on-chain', 'wallets', 'memecoins']),
+    agent('Yui', 'Meme Radar', 'research', '#1d5fae', '📡', ['rugcheck', 'solana', 'trend-scan']),
     // Content & Video
-    agent('Mizuki', 'Clip Cutter', 'content', '#f472b6', '✂️', ['video-edit', 'shorts', 'captions']),
-    agent('Gita', 'Social Poster', 'content', '#f472b6', '📣', ['x-posts', 'scheduling', 'threads']),
-    agent('Momo', 'Feed Monitor', 'content', '#f472b6', '👀', ['monitoring', 'social-listening']),
+    agent('Mizuki', 'Clip Cutter', 'content', '#be185d', '✂️', ['video-edit', 'shorts', 'captions']),
+    agent('Gita', 'Social Poster', 'content', '#be185d', '📣', ['x-posts', 'scheduling', 'threads']),
+    agent('Momo', 'Feed Monitor', 'content', '#be185d', '👀', ['monitoring', 'social-listening']),
     // Freelance & Bounty
-    agent('Rio', 'Gig Coordinator', 'freelance', '#fbbf24', '⏰', ['deadlines', 'fiverr', 'superteam']),
+    agent('Rio', 'Gig Coordinator', 'freelance', '#a35b07', '⏰', ['deadlines', 'fiverr', 'superteam']),
     // Admin & Money
-    agent('Nadia', 'Savings Treasurer', 'admin', '#34d399', '💰', ['ledger', 'savings-2030', 'reports']),
-    agent('Misaki', 'Co-founder & Overseer', 'admin', '#34d399', '🌸', ['oversight', 'reports', 'coordination']),
+    agent('Nadia', 'Savings Treasurer', 'admin', '#0b7a5c', '💰', ['ledger', 'savings-2030', 'reports']),
+    agent('Misaki', 'Co-founder & Overseer', 'admin', '#0b7a5c', '🌸', ['oversight', 'reports', 'coordination']),
     // Learning & Presentation
-    agent('Jurina', 'Summarizer', 'learning', '#a78bfa', '📝', ['summaries', 'research-notes']),
-    agent('Eli', 'Quiz Maker', 'learning', '#a78bfa', '❓', ['questions', 'answer-keys']),
-    agent('Hyde', 'Schedule Maker', 'learning', '#a78bfa', '🗓️', ['planning', 'timetables']),
+    agent('Jurina', 'Summarizer', 'learning', '#0e7490', '📝', ['summaries', 'research-notes']),
+    agent('Eli', 'Quiz Maker', 'learning', '#0e7490', '❓', ['questions', 'answer-keys']),
+    agent('Hyde', 'Schedule Maker', 'learning', '#0e7490', '🗓️', ['planning', 'timetables']),
     // Product Development
-    agent('Nana', 'Game Builder', 'product', '#fb7185', '🎮', ['game-dev', 'threejs', 'playtesting']),
+    agent('Nana', 'Game Builder', 'product', '#15803d', '🎮', ['game-dev', 'threejs', 'playtesting']),
   ];
 
   const byName = (name: string): Agent => agents.find((a) => a.name === name)!;
