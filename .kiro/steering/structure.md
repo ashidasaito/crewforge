@@ -55,3 +55,27 @@ crewforge/
 - Files: PascalCase for components (`ForgeView.tsx`), camelCase for lib modules (`sim.ts`).
 - CSS classes: kebab-case, prefixed by feature (`.agent-*`, `.task-*`, `.room-*`, `.tour-*`).
 - Test ids are not used; the demo tour uses the DOM ids above.
+
+## Design tokens (Archiel design language, restyled 2026-11-28)
+- Light theme only, defined in `src/index.css` `:root`. Accent is pine
+  green (`--accent: #0b7a5c`, `--accent-strong: #0a5c46`); deep pine
+  (`--pine: #0c3527`) is used for the brand mark. Page background is soft
+  sage (`--bg: #edf1ee`); panels are white with a soft pine-tinted shadow.
+  No purple anywhere in this theme.
+- Typography: Sora (headings, brand, stat numbers, buttons) and Public
+  Sans (body), IBM Plex Mono (tick numbers, skill tags). All three are
+  self-hosted as woff2 in `src/assets/fonts/` (SIL OFL), imported via
+  `@font-face` in `index.css` — no CDN, so the app works offline and on
+  GitHub Pages. Sora and Public Sans ship as variable fonts: one file
+  covers all declared weights.
+- Division colors (`src/lib/types.ts` `DIVISIONS`, mirrored per agent in
+  `src/lib/seed.ts`): research `#1d5fae`, content `#be185d`, freelance
+  `#a35b07`, admin `#0b7a5c`, learning `#0e7490`, product `#15803d`.
+  They drive `--div-color` (card left borders, avatar rings, room dots).
+- Buttons and tabs are pill-shaped (`border-radius: 999px`); primary
+  actions are solid pine with white text. The tour dim is pine-tinted
+  (`rgba(9, 32, 23, 0.6)`); the tour highlight keeps the stitch green
+  (`--stitch: #16a34a`), the Frankenstein nod.
+- This is style inspiration only: CrewForge keeps its own name, repo,
+  and deployment. Nothing from Archiel's repos, infra, or accounts is
+  used or linked here.
