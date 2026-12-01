@@ -234,6 +234,12 @@ export default function App() {
     }
   };
 
+  // Empty crew: there is nothing to replace, so load the seed without a confirm.
+  const handleLoadDemo = () => {
+    setState(buildSeedState());
+    setNotice('Demo crew loaded.');
+  };
+
   const doingCount = state.tasks.filter((t) => t.status === 'doing').length;
   const doneCount = state.tasks.filter((t) => t.status === 'done').length;
 
@@ -319,7 +325,7 @@ export default function App() {
           <div className="empty-state">
             <h2>No crew yet</h2>
             <p>Your office is empty. Load the demo crew to see CrewForge in action.</p>
-            <button className="btn btn-primary" onClick={handleReset}>
+            <button className="btn btn-primary" onClick={handleLoadDemo}>
               Load the demo crew
             </button>
           </div>

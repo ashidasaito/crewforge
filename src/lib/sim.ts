@@ -184,7 +184,9 @@ export function moveTask(
   const tasks = state.tasks.map((t) => {
     if (t.id !== taskId) return t;
     if (to === 'done') return { ...t, status: 'done' as const, progress: 100, completedAt: Date.now() };
-    if (to === 'todo') return { ...t, status: 'todo' as const, progress: 0 };
+    // Back to the queue: also drop the assignee so the card gets its Assign picker
+    // and Start cannot put an unlinked task into Doing.
+    if (to === 'todo') return { ...t, status: 'todo' as const, progress: 0, assigneeId: null };
     return { ...t, status: 'doing' as const };
   });
   // Free the agent if their task was moved out of 'doing'.

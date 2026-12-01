@@ -93,7 +93,7 @@ export default function TaskForm({ divisions, agents, tasks, initial, submitLabe
   const idSuffix = initial?.id ?? 'new';
 
   return (
-    <form id="task-form" className="form-card" onSubmit={handleSubmit}>
+    <form id="task-form" className="form-card" onSubmit={handleSubmit} noValidate>
       <div>
         <label htmlFor={`task-title-${idSuffix}`}>Title *</label>
         <input
